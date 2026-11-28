@@ -385,6 +385,14 @@ html, body {
     color: #2e7d32;
     margin-bottom: 8px;
     border: 1px solid #f0f4f0;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 .product-stall {
@@ -435,6 +443,33 @@ html, body {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
     cursor: pointer;
     transition: all 0.15s ease;
+    overflow: hidden;
+}
+
+.fair-detail-card.has-cover, .fair-card.has-cover {
+    padding: 0;
+}
+
+.fair-card-cover {
+    width: 100%;
+    height: 96px;
+    background-size: cover;
+    background-position: center;
+    background-color: #e8f5e9;
+}
+
+.fair-card-content {
+    padding: 14px 16px;
+}
+
+.fair-detail-banner {
+    width: 100%;
+    height: 110px;
+    border-radius: 14px;
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
 }
 
 .fair-detail-card:active, .fair-card:active {
@@ -572,8 +607,8 @@ html, body {
 }
 
 .stall-icon {
-    width: 44px;
-    height: 44px;
+    width: 46px;
+    height: 46px;
     border-radius: 12px;
     background-color: #e8f5e9;
     color: #2e7d32;
@@ -582,6 +617,14 @@ html, body {
     align-items: center;
     font-size: 1.1rem;
     flex-shrink: 0;
+    overflow: hidden;
+}
+
+.stall-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 .stall-info {
@@ -603,6 +646,166 @@ html, body {
 .arrow-icon {
     color: #a0aec0;
     font-size: 0.85rem;
+}
+
+/* PERFIL DA TENDA */
+#stall-profile-screen {
+    padding-top: 0 !important;
+}
+
+.stall-profile-hero {
+    position: relative;
+    margin: 0 -16px 42px -16px;
+}
+
+.stall-profile-banner {
+    width: 100%;
+    height: 135px;
+    border-radius: 0 0 22px 22px;
+    background: linear-gradient(135deg, #1b5e20 0%, #43a047 100%);
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.18);
+}
+
+.stall-banner-back-btn {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.92);
+    color: #2e7d32;
+    border: none;
+    outline: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    cursor: pointer;
+    z-index: 15;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.stall-banner-back-btn:active {
+    transform: scale(0.92);
+    background-color: #ffffff;
+}
+
+.stall-profile-avatar-wrapper {
+    position: absolute;
+    bottom: -36px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.stall-profile-avatar {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: #2e7d32;
+    border: 4px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    overflow: hidden;
+}
+
+.stall-profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.stall-profile-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 6px;
+}
+
+.stall-profile-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1a252c;
+    margin-bottom: 4px;
+}
+
+.stall-profile-badge {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.stall-profile-bio {
+    font-size: 0.82rem;
+    color: #555;
+    line-height: 1.45;
+    margin-bottom: 16px;
+}
+
+.stall-schedule-card {
+    width: 100%;
+    background-color: #f8faf8;
+    border: 1px solid #e0e8e0;
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+.schedule-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.schedule-row i {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+.schedule-row div {
+    display: flex;
+    flex-direction: column;
+}
+
+.schedule-row small {
+    font-size: 0.7rem;
+    color: #777;
+}
+
+.schedule-row strong {
+    font-size: 0.84rem;
+    color: #1a252c;
+    font-weight: 600;
+}
+
+.schedule-divider {
+    height: 1px;
+    background-color: #e6ede6;
+    width: 100%;
 }
 
 /* PRODUTOS DA FEIRA/TENDA */
@@ -635,6 +838,14 @@ html, body {
     font-size: 1.5rem;
     border: 1px solid #eef3ee;
     flex-shrink: 0;
+    overflow: hidden;
+}
+
+.product-icon-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 .product-info-page {
@@ -861,6 +1072,15 @@ html, body {
 .badge-prep { background-color: #fff3e0; color: #e65100; }
 .badge-done { background-color: #e8f5e9; color: #2e7d32; }
 
+.order-fulfillment-tag {
+    font-size: 0.73rem;
+    color: #2e7d32;
+    background-color: #f1f8e9;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
 .order-card-footer {
     display: flex;
     justify-content: space-between;
@@ -937,6 +1157,15 @@ html, body {
     justify-content: center;
     align-items: center;
     font-size: 1.3rem;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.cart-item-icon-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 .cart-item-info { flex: 1; }
@@ -973,6 +1202,94 @@ html, body {
     display: flex;
     flex-direction: column;
     gap: 10px;
+}
+
+/* SELETOR ENTREGA VS RETIRADA NO CARRINHO */
+.delivery-mode-wrapper {
+    background-color: #ffffff;
+    border: 1px solid #e2e8e0;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.delivery-mode-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #1a252c;
+}
+
+.delivery-mode-tabs {
+    display: flex;
+    background-color: #f1f4f1;
+    padding: 4px;
+    border-radius: 10px;
+    gap: 6px;
+}
+
+.delivery-mode-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px 6px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #666;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.delivery-mode-btn.active {
+    background-color: #2e7d32;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(46, 125, 50, 0.25);
+}
+
+/* CAMPO DE HORÁRIO PARA RETIRADA */
+.pickup-time-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background-color: #f0fdf4;
+    border: 1px dashed #81c784;
+    border-radius: 10px;
+    padding: 10px 12px;
+}
+
+.pickup-time-box label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #2e7d32;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pickup-time-input {
+    padding: 8px 10px;
+    border: 1px solid #c8e6c9;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    color: #1a252c;
+    background-color: #ffffff;
+    outline: none;
+}
+
+.pickup-time-input:focus {
+    border-color: #2e7d32;
+}
+
+.pickup-time-box small {
+    font-size: 0.68rem;
+    color: #555;
 }
 
 .summary-line {
@@ -1014,6 +1331,156 @@ html, body {
     width: 100%;
     font-size: 0.95rem;
     margin-top: 8px;
+}
+
+/* TELA DE ENDEREÇO DE ENTREGA */
+.section-helper-text {
+    font-size: 0.82rem;
+    color: #555;
+}
+
+.address-options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.address-option-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background-color: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.address-option-card.selected {
+    border-color: #2e7d32;
+    background-color: #f0fdf4;
+}
+
+.address-radio-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.address-option-card.selected .address-radio-circle {
+    border-color: #2e7d32;
+}
+
+.address-radio-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #2e7d32;
+    display: none;
+}
+
+.address-option-card.selected .address-radio-dot {
+    display: block;
+}
+
+.address-option-details {
+    flex: 1;
+}
+
+.address-option-details strong {
+    font-size: 0.88rem;
+    color: #1a252c;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 2px;
+}
+
+.address-option-details p {
+    font-size: 0.78rem;
+    color: #475569;
+    line-height: 1.35;
+}
+
+.address-option-details small {
+    font-size: 0.72rem;
+    color: #64748b;
+}
+
+.btn-add-new-address {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1.5px dashed #2e7d32;
+    background-color: #f8faf8;
+    color: #2e7d32;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.new-address-card {
+    background-color: #f8faf8;
+    border: 1px solid #dce6dc;
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+}
+
+.new-address-card h4 {
+    font-size: 0.9rem;
+    color: #1a252c;
+    margin-bottom: 12px;
+}
+
+.new-address-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+/* RESUMO DO RECEBIMENTO NA TELA DE PAGAMENTO */
+.checkout-fulfillment-box {
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.checkout-fulfillment-box i {
+    font-size: 1.2rem;
+    color: #2e7d32;
+}
+
+.checkout-fulfillment-box div {
+    display: flex;
+    flex-direction: column;
+}
+
+.checkout-fulfillment-box strong {
+    font-size: 0.82rem;
+    color: #166534;
+}
+
+.checkout-fulfillment-box span {
+    font-size: 0.76rem;
+    color: #334155;
 }
 
 /* TELA DE SELEÇÃO DE PAGAMENTO */
