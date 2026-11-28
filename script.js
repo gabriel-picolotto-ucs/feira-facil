@@ -1,6 +1,6 @@
 /* ==========================================================================
    CONFIGURAÇÃO DE IMAGENS PERSONALIZADAS
-   Basta colar o caminho local (ex: 'img/maca.jpg') ou link (ex: 'https://...')
+   Basta colar o caminho local (ex: 'assets/maca.jpg') ou link (ex: 'https://...')
    dentro das aspas. Se deixar vazio (''), o app usa o ícone padrão.
    ========================================================================== */
 const customImages = {
@@ -75,7 +75,7 @@ const customImages = {
 function renderProductMedia(productName, fallbackIcon) {
     const imgUrl = customImages.products[productName];
     if (imgUrl && imgUrl.trim() !== '') {
-        return `<img src="${imgUrl}" alt="${productName}" onerror="this.outerHTML='<i class=\\'fas ${fallbackIcon || 'fa-apple-alt'}\\'></i>'">`;
+        return `<img src="${imgUrl}" alt="${productName}" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.outerHTML='<i class=\\'fas ${fallbackIcon || 'fa-apple-alt'}\\'></i>'">`;
     }
     return `<i class="fas ${fallbackIcon || 'fa-apple-alt'}"></i>`;
 }
@@ -83,7 +83,7 @@ function renderProductMedia(productName, fallbackIcon) {
 function renderStallAvatarMedia(stallName, fallbackIcon) {
     const stallMedia = customImages.stalls[stallName];
     if (stallMedia && stallMedia.avatar && stallMedia.avatar.trim() !== '') {
-        return `<img src="${stallMedia.avatar}" alt="${stallName}" onerror="this.outerHTML='<i class=\\'fas ${fallbackIcon || 'fa-store'}\\'></i>'">`;
+        return `<img src="${stallMedia.avatar}" alt="${stallName}" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.outerHTML='<i class=\\'fas ${fallbackIcon || 'fa-store'}\\'></i>'">`;
     }
     return `<i class="fas ${fallbackIcon || 'fa-store'}"></i>`;
 }
