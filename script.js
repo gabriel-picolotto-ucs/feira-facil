@@ -1,11 +1,115 @@
+/* ==========================================================================
+   CONFIGURAÇÃO DE IMAGENS PERSONALIZADAS
+   Basta colar o caminho local (ex: 'img/maca.jpg') ou link (ex: 'https://...')
+   dentro das aspas. Se deixar vazio (''), o app usa o ícone padrão.
+   ========================================================================== */
+const customImages = {
+    // 1. IMAGENS DE PRODUTOS (Generalizadas pelo nome do produto em todas as telas)
+    products: {
+        'Maçã Gala Orgânica': 'assets/maca-gala.jpg',
+        'Banana Prata': 'assets/banana-prata.jpg',
+        'Limão Taiti': 'assets/limao-taiti.jpg',
+        'Mamão Papaia': 'assets/mamao-papaia.jpg',
+        'Laranja': '',
+        'Morango Fresco Orgânico': '',
+        'Alface Crespa Fresca': '',
+        'Rúcula Orgânica': '',
+        'Couve Manteiga': '',
+        'Alecrim Fresco': '',
+        'Manjericão Orgânico': '',
+        'Alho Roxo Orgânico': '',
+        'Cogumelo Shimeji Preto': '',
+        'Cogumelo Paris Fresco': '',
+        'Tomate Italiano Orgânico': '',
+        'Cenoura Fresca': '',
+        'Pimentão Verde': '',
+        'Doce de Leite Caseiro': '',
+        'Geleia de Morango': '',
+        'Mel Silvestre Puro 500g': '',
+        'Pastel de Carne': '',
+        'Caldo de Cana 500ml': '',
+        'Queijo Minas Frescal': '',
+        'Queijo Colonial Curado': '',
+        'Requeijão Cremoso de Corte': '',
+        'Pão de Milho Caseiro': '',
+        'Bolo de Fubá com Goiabada': '',
+        'Castanha-do-Pará Selecionada': '',
+        'Granola Artesanal sem Açúcar': '',
+        'Filé de Tilápia Fresco 1kg': '',
+        'Suco de Laranja Integral 1L': '',
+        'Pamonha Doce Caseira': ''
+    },
+
+    // 2. IMAGENS DAS TENDAS (avatar = foto de perfil | banner = capa do topo)
+    stalls: {
+        'Tenda do Zé das Frutas': { avatar: 'assets/feira-perfil.jpg', banner: 'assets/feira-banner.jpg' },
+        'Tenda Horta & Cia da Maria': { avatar: 'assets/feira-perfil.jpg', banner: 'assets/feira-banner.jpg' },
+        'Tenda Legumes do Sítio': { avatar: 'assets/feira-perfil.jpg', banner: 'assets/feira-banner.jpg' },
+        'Tenda das Ervas & Temperos': { avatar: 'assets/feira-perfil.jpg', banner: 'assets/feira-banner.jpg' },
+        'Tenda Cogumelos do Vale': { avatar: 'assets/feira-perfil.jpg', banner: 'assets/feira-banner.jpg' },
+        'Tenda Laticínios Colonial': { avatar: 'assets/feira-perfil.jpg', banner: 'assets/feira-banner.jpg' },
+        'Padaria Artesanal Seu João': { avatar: 'assets/feira-perfil.jpg', banner: 'assets/feira-banner.jpg' },
+        'Tenda Empório dos Grãos': { avatar: 'assets/feira-perfil.jpg', banner: 'assets/feira-banner.jpg' },
+        'Tenda Doces da Roça': { avatar: 'assets/feira-perfil.jpg', banner: 'assets/feira-banner.jpg' },
+        'Tenda do Mel & Geleias Natural': { avatar: 'assets/feira-perfil.jpg', banner: 'assets/feira-banner.jpg' },
+        'Tenda do Pastel & Salgados': { avatar: 'assets/feira-perfil.jpg', banner: 'assets/feira-banner.jpg' },
+        'Tenda Peixaria Beira-Mar': { avatar: 'assets/feira-perfil.jpg', banner: 'assets/feira-banner.jpg' },
+        'Tenda Das Bebidas e Polpas': { avatar: 'assets/feira-perfil.jpg', banner: 'assets/feira-banner.jpg' },
+        'Tenda do Milho & Derivados': { avatar: 'assets/feira-perfil.jpg', banner: 'assets/feira-banner.jpg' }
+    },
+
+    // 3. IMAGENS DE CAPA / BANNER DAS FEIRAS
+    fairs: {
+        'Feira da Segunda Central': { banner: 'assets/feira-banner.jpg' },
+        'Feira Terça das Hortaliças': { banner: 'assets/feira-banner.jpg' },
+        'Feira Agroecológica de Quarta': { banner: 'assets/feira-banner.jpg' },
+        'Feira Livre Quinta Produtiva': { banner: 'assets/feira-banner.jpg' },
+        'Feira das Artes & Sabores (Sexta)': { banner: 'assets/feira-banner.jpg' },
+        'Feira Agroecológica do Canteiro': { banner: 'assets/feira-banner.jpg' },
+        'Feira Orgânica do Bairro': { banner: 'assets/feira-banner.jpg' },
+        'Feira Livre São José': { banner: 'assets/feira-banner.jpg' }
+    }
+};
+
+/* Helpers para renderizar imagem personalizada ou ícone fallback */
+function renderProductMedia(productName, fallbackIcon) {
+    const imgUrl = customImages.products[productName];
+    if (imgUrl && imgUrl.trim() !== '') {
+        return `<img src="${imgUrl}" alt="${productName}" onerror="this.outerHTML='<i class=\\'fas ${fallbackIcon || 'fa-apple-alt'}\\'></i>'">`;
+    }
+    return `<i class="fas ${fallbackIcon || 'fa-apple-alt'}"></i>`;
+}
+
+function renderStallAvatarMedia(stallName, fallbackIcon) {
+    const stallMedia = customImages.stalls[stallName];
+    if (stallMedia && stallMedia.avatar && stallMedia.avatar.trim() !== '') {
+        return `<img src="${stallMedia.avatar}" alt="${stallName}" onerror="this.outerHTML='<i class=\\'fas ${fallbackIcon || 'fa-store'}\\'></i>'">`;
+    }
+    return `<i class="fas ${fallbackIcon || 'fa-store'}"></i>`;
+}
+
 let cart = [];
 let selectedProductForCart = null;
 let currentFairName = 'Feira Agroecológica do Canteiro';
 let activeCategoryFilter = 'Todos';
 
+/* --- CONTROLE DE ENTREGA OU RETIRADA E ENDEREÇOS --- */
+let deliveryMethod = 'delivery'; // 'delivery' ou 'pickup'
+let pickupTime = '10:00';
+
+let savedAddresses = [
+    {
+        id: 1,
+        label: 'Casa (Principal)',
+        street: 'Rua das Flores, 123 - Centro',
+        complement: 'Próximo à praça'
+    }
+];
+let selectedAddressId = 1;
+
 /* --- VARIÁVEIS DE FILTRO DAS FEIRAS --- */
-let selectedMaxDistance = null; // Ex: 5, 10, 20
-let selectedDay = null;         // Ex: 'Sáb', 'Dom', 'Seg'...
+let selectedMaxDistance = null;
+let selectedDay = null;
 
 let userProfileData = {
     name: 'Usuário',
@@ -33,12 +137,15 @@ let notificationsList = [
     }
 ];
 
+let unreadNotificationsCount = notificationsList.length;
+
 let activeOrders = [];
 let historyOrders = [
     {
         id: '#1024',
         date: 'Ontem às 10:15',
         total: 28.50,
+        fulfillmentInfo: 'Entrega: Rua das Flores, 123 - Centro',
         items: [
             { name: 'Maçã Gala Orgânica', amount: 1, unit: 'kg', stallName: 'Tenda do Zé das Frutas', price: 7.90, icon: 'fa-apple-alt', type: 'Frutas' },
             { name: 'Queijo Minas Frescal', amount: 0.5, unit: 'kg', stallName: 'Tenda Laticínios Colonial', price: 14.00, icon: 'fa-cheese', type: 'Laticínios' }
@@ -54,6 +161,8 @@ const fairsDatabase = {
         address: 'Rua Principal, 50 - Centro',
         days: ['Segunda', 'Seg'],
         dayBadge: 'Segunda',
+        openTime: '07:00',
+        closeTime: '13:00',
         stalls: [
             { name: 'Tenda do Zé das Frutas', desc: 'Frutas Orgânicas • Tenda nº 12' },
             { name: 'Tenda Horta & Cia da Maria', desc: 'Verduras e Folhas • Tenda nº 05' }
@@ -65,6 +174,8 @@ const fairsDatabase = {
         address: 'Praça das Flores, Bairro Verde',
         days: ['Terça', 'Ter'],
         dayBadge: 'Terça',
+        openTime: '07:00',
+        closeTime: '13:30',
         stalls: [
             { name: 'Tenda Legumes do Sítio', desc: 'Legumes Diversos • Tenda nº 18' },
             { name: 'Tenda das Ervas & Temperos', desc: 'Temperos Frescos e Medicinais • Tenda nº 09' }
@@ -76,6 +187,8 @@ const fairsDatabase = {
         address: 'Av. Brasil, 2500 - Jardim América',
         days: ['Quarta', 'Qua'],
         dayBadge: 'Quarta',
+        openTime: '07:00',
+        closeTime: '13:00',
         stalls: [
             { name: 'Tenda Cogumelos do Vale', desc: 'Cogumelos Frescos • Tenda nº 14' },
             { name: 'Tenda Laticínios Colonial', desc: 'Queijos, Requeijão e Leite • Tenda nº 08' }
@@ -87,6 +200,8 @@ const fairsDatabase = {
         address: 'Rodovia dos Agricultores, Km 5',
         days: ['Quinta', 'Qui'],
         dayBadge: 'Quinta',
+        openTime: '06:30',
+        closeTime: '13:30',
         stalls: [
             { name: 'Padaria Artesanal Seu João', desc: 'Pães, Cucas e Biscoitos • Tenda nº 03' },
             { name: 'Tenda Empório dos Grãos', desc: 'Grãos, Cereais e Castanhas • Tenda nº 11' }
@@ -98,6 +213,8 @@ const fairsDatabase = {
         address: 'Parque das Águas, Centro',
         days: ['Sexta', 'Sex'],
         dayBadge: 'Sexta',
+        openTime: '08:00',
+        closeTime: '14:00',
         stalls: [
             { name: 'Tenda Peixaria Beira-Mar', desc: 'Pescados e Frutos do Mar • Tenda nº 02' },
             { name: 'Tenda Das Bebidas e Polpas', desc: 'Sucos Naturais e Polpas • Tenda nº 15' }
@@ -109,6 +226,8 @@ const fairsDatabase = {
         address: 'Praça Central, Centro',
         days: ['Sábado', 'Sáb'],
         dayBadge: 'Sábado',
+        openTime: '07:00',
+        closeTime: '13:00',
         stalls: [
             { name: 'Tenda do Zé das Frutas', desc: 'Frutas Orgânicas • Tenda nº 12' },
             { name: 'Tenda Horta & Cia da Maria', desc: 'Verduras e Folhas • Tenda nº 05' },
@@ -122,6 +241,8 @@ const fairsDatabase = {
         address: 'Av. das Flores, 1200',
         days: ['Sábado', 'Domingo', 'Sáb', 'Dom'],
         dayBadge: 'Sáb e Dom',
+        openTime: '07:00',
+        closeTime: '13:30',
         stalls: [
             { name: 'Tenda Legumes do Sítio', desc: 'Legumes Diversos • Tenda nº 18' },
             { name: 'Tenda Doces da Roça', desc: 'Doces Caseiros e Compotas • Tenda nº 22' },
@@ -135,6 +256,8 @@ const fairsDatabase = {
         address: 'Rua Dom Pedro II, Bairro Distante',
         days: ['Domingo', 'Dom'],
         dayBadge: 'Domingo',
+        openTime: '07:00',
+        closeTime: '12:30',
         stalls: [
             { name: 'Tenda Laticínios Colonial', desc: 'Queijos, Requeijão e Leite • Tenda nº 08' },
             { name: 'Padaria Artesanal Seu João', desc: 'Pães, Cucas e Biscoitos • Tenda nº 03' },
@@ -166,7 +289,7 @@ const stallProductsDatabase = {
         { name: 'Banana Prata', price: 5.50, icon: 'fa-apple-alt', type: 'Frutas' },
         { name: 'Limão Taiti', price: 4.20, icon: 'fa-lemon', type: 'Frutas' },
         { name: 'Mamão Papaia', price: 8.50, icon: 'fa-apple-alt', type: 'Frutas' },
-        { name: 'Laranja Pera Doce', price: 4.80, icon: 'fa-apple-alt', type: 'Frutas' },
+        { name: 'Laranja', price: 4.80, icon: 'fa-apple-alt', type: 'Frutas' },
         { name: 'Morango Fresco Orgânico', price: 14.00, icon: 'fa-apple-alt', type: 'Frutas' }
     ],
     'Tenda Horta & Cia da Maria': [
@@ -222,6 +345,196 @@ const stallProductsDatabase = {
         { name: 'Pamonha Doce Caseira', price: 8.00, icon: 'fa-utensils', type: 'Padaria' }
     ]
 };
+
+/* ==================== PERFIS DETALHADOS DAS TENDAS ==================== */
+const stallProfilesDatabase = {
+    'Tenda do Zé das Frutas': {
+        tag: 'Frutas Orgânicas • Tenda nº 12',
+        icon: 'fa-apple-alt',
+        bannerGradient: 'linear-gradient(135deg, #2e7d32 0%, #66bb6a 100%)',
+        bio: 'Produção familiar de frutas orgânicas colhidas no dia, livres de agrotóxicos e selecionadas com carinho direto do pomar para a sua mesa.',
+        days: 'Segunda e Sábado',
+        hours: '07:00 às 13:00',
+        openTime: '07:00',
+        closeTime: '13:00'
+    },
+    'Tenda Horta & Cia da Maria': {
+        tag: 'Verduras e Folhas • Tenda nº 05',
+        icon: 'fa-leaf',
+        bannerGradient: 'linear-gradient(135deg, #1b5e20 0%, #4caf50 100%)',
+        bio: 'Hortaliças hidropônicas e orgânicas sempre fresquinhas, colhidas na madrugada da feira para garantir crocância e sabor.',
+        days: 'Segunda e Sábado',
+        hours: '06:30 às 12:30',
+        openTime: '06:30',
+        closeTime: '12:30'
+    },
+    'Tenda Legumes do Sítio': {
+        tag: 'Legumes Diversos • Tenda nº 18',
+        icon: 'fa-carrot',
+        bannerGradient: 'linear-gradient(135deg, #2e7d32 0%, #81c784 100%)',
+        bio: 'Legumes da estação cultivados em agricultura sustentável na serra, com qualidade e preço justo.',
+        days: 'Terça, Sábado e Domingo',
+        hours: '07:00 às 13:30',
+        openTime: '07:00',
+        closeTime: '13:30'
+    },
+    'Tenda das Ervas & Temperos': {
+        tag: 'Temperos Frescos e Medicinais • Tenda nº 09',
+        icon: 'fa-pepper-hot',
+        bannerGradient: 'linear-gradient(135deg, #33691e 0%, #7cb342 100%)',
+        bio: 'Ervas aromáticas, temperos naturais desidratados e mudas medicinais para deixar suas receitas mais saudáveis.',
+        days: 'Terça e Sábado',
+        hours: '07:00 às 13:00',
+        openTime: '07:00',
+        closeTime: '13:00'
+    },
+    'Tenda Cogumelos do Vale': {
+        tag: 'Cogumelos Frescos • Tenda nº 14',
+        icon: 'fa-seedling',
+        bannerGradient: 'linear-gradient(135deg, #2e7d32 0%, #558b2f 100%)',
+        bio: 'Cultivo artesanal de cogumelos frescos (Shimeji, Paris e Shiitake) colhidos semanalmente.',
+        days: 'Quarta e Sábado',
+        hours: '07:30 às 13:00',
+        openTime: '07:30',
+        closeTime: '13:00'
+    },
+    'Tenda Laticínios Colonial': {
+        tag: 'Queijos, Requeijão e Leite • Tenda nº 08',
+        icon: 'fa-cheese',
+        bannerGradient: 'linear-gradient(135deg, #388e3c 0%, #8bc34a 100%)',
+        bio: 'Queijos coloniais curados, frescais e requeijão cremoso produzidos de forma artesanal na propriedade rural.',
+        days: 'Quarta e Domingo',
+        hours: '07:00 às 13:00',
+        openTime: '07:00',
+        closeTime: '13:00'
+    },
+    'Padaria Artesanal Seu João': {
+        tag: 'Pães, Cucas e Biscoitos • Tenda nº 03',
+        icon: 'fa-bread-slice',
+        bannerGradient: 'linear-gradient(135deg, #2e7d32 0%, #689f38 100%)',
+        bio: 'Pães caseiros de fermentação natural, cucas tradicionais e bolos assados no forno a lenha na manhã da feira.',
+        days: 'Quinta e Domingo',
+        hours: '06:30 às 12:30',
+        openTime: '06:30',
+        closeTime: '12:30'
+    },
+    'Tenda Empório dos Grãos': {
+        tag: 'Grãos, Cereais e Castanhas • Tenda nº 11',
+        icon: 'fa-seedling',
+        bannerGradient: 'linear-gradient(135deg, #1b5e20 0%, #66bb6a 100%)',
+        bio: 'Variedade de grãos integrais, sementes, oleaginosas e granolas artesanais vendidas a granel.',
+        days: 'Quinta-feira',
+        hours: '07:30 às 13:30',
+        openTime: '07:30',
+        closeTime: '13:30'
+    }
+};
+
+/* --- RENDERIZAÇÃO DA TELA INICIAL (DESTAQUES E FEIRAS PRÓXIMAS) --- */
+function renderHomeScreen() {
+    const featuredContainer = document.getElementById('home-featured-products');
+    if (featuredContainer) {
+        const featuredItems = [
+            { name: 'Maçã Gala Orgânica', shortName: 'Maçã Gala', price: 7.90, unitLabel: '/kg', stallName: 'Tenda do Zé das Frutas', shortStall: 'Tenda do Zé', icon: 'fa-apple-alt', type: 'Frutas' },
+            { name: 'Cenoura Fresca', shortName: 'Cenoura Orgânica', price: 5.50, unitLabel: '/kg', stallName: 'Tenda Legumes do Sítio', shortStall: 'Legumes do Sítio', icon: 'fa-carrot', type: 'Legumes' },
+            { name: 'Pão de Milho Caseiro', shortName: 'Pão de Milho', price: 12.00, unitLabel: '/un', stallName: 'Padaria Artesanal Seu João', shortStall: 'Padaria Seu João', icon: 'fa-bread-slice', type: 'Padaria' },
+            { name: 'Queijo Minas Frescal', shortName: 'Queijo Minas', price: 28.00, unitLabel: '/kg', stallName: 'Tenda Laticínios Colonial', shortStall: 'Laticínios Colonial', icon: 'fa-cheese', type: 'Laticínios' }
+        ];
+
+        featuredContainer.innerHTML = featuredItems.map(item => `
+            <div class="product-card" onclick="openQuantityModal('${item.name}', ${item.price}, '${item.stallName}', '${item.icon}', '${item.type}')" style="cursor: pointer;">
+                <div class="product-image">${renderProductMedia(item.name, item.icon)}</div>
+                <span class="product-stall"><i class="fas fa-store"></i> ${item.shortStall}</span>
+                <span class="product-name">${item.shortName}</span>
+                <span class="product-price">R$ ${item.price.toFixed(2).replace('.', ',')} <small>${item.unitLabel}</small></span>
+            </div>
+        `).join('');
+    }
+
+    const nearbyFairsContainer = document.getElementById('home-nearby-fairs');
+    if (nearbyFairsContainer) {
+        const nearbyNames = ['Feira Agroecológica do Canteiro', 'Feira Orgânica do Bairro'];
+        nearbyFairsContainer.innerHTML = nearbyNames.map(fairName => {
+            const fair = fairsDatabase[fairName];
+            const fairMedia = customImages.fairs[fairName];
+            const hasCover = fairMedia && fairMedia.banner && fairMedia.banner.trim() !== '';
+
+            return `
+                <div class="fair-card fair-btn-card ${hasCover ? 'has-cover' : ''}" onclick="openFairDetailScreen('${fairName}')">
+                    ${hasCover ? `<div class="fair-card-cover" style="background-image: url('${fairMedia.banner}');"></div>` : ''}
+                    <div class="${hasCover ? 'fair-card-content' : ''}">
+                        <div class="fair-card-header">
+                            <h4 class="fair-title">${fairName}</h4>
+                            <span class="day-badge">${fair.dayBadge}</span>
+                        </div>
+                        <div class="fair-card-body">
+                            <p><i class="fas fa-map-marker-alt"></i> ${fair.address} • A ${fair.distanceKm} km</p>
+                            <p><i class="fas fa-truck"></i> Entrega: R$ ${fair.freightCost.toFixed(2).replace('.', ',')}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+}
+
+/* --- CÁLCULO DO HORÁRIO PERMITIDO PARA RETIRADA --- */
+function getAllowedPickupWindow() {
+    if (cart.length === 0) {
+        return { openTime: '07:00', closeTime: '13:00' };
+    }
+
+    let latestOpen = '00:00';
+    let earliestClose = '23:59';
+
+    cart.forEach(item => {
+        const fairData = fairsDatabase[item.fairName];
+        const stallProfile = stallProfilesDatabase[item.stallName];
+
+        const itemOpen = (stallProfile && stallProfile.openTime) || (fairData && fairData.openTime) || '07:00';
+        const itemClose = (stallProfile && stallProfile.closeTime) || (fairData && fairData.closeTime) || '13:00';
+
+        if (itemOpen > latestOpen) latestOpen = itemOpen;
+        if (itemClose < earliestClose) earliestClose = itemClose;
+    });
+
+    if (latestOpen >= earliestClose) {
+        return { openTime: '07:00', closeTime: '13:00' };
+    }
+
+    return { openTime: latestOpen, closeTime: earliestClose };
+}
+
+function updatePickupTimeBounds() {
+    const timeSelect = document.getElementById('pickup-time-input');
+    const hintEl = document.getElementById('pickup-hours-hint');
+    if (!timeSelect || !hintEl) return;
+
+    const { openTime, closeTime } = getAllowedPickupWindow();
+    const previousValue = timeSelect.value;
+
+    const [openH, openM] = openTime.split(':').map(Number);
+    const [closeH, closeM] = closeTime.split(':').map(Number);
+    const startMinutes = openH * 60 + openM;
+    const endMinutes = closeH * 60 + closeM;
+
+    const slots = [];
+    for (let m = startMinutes; m <= endMinutes; m += 30) {
+        const hh = String(Math.floor(m / 60)).padStart(2, '0');
+        const mm = String(m % 60).padStart(2, '0');
+        slots.push(`${hh}:${mm}`);
+    }
+
+    timeSelect.innerHTML = slots.map(slot => `<option value="${slot}">${slot}</option>`).join('');
+
+    if (previousValue && slots.includes(previousValue)) {
+        timeSelect.value = previousValue;
+    } else if (slots.length > 0) {
+        timeSelect.value = slots[0];
+    }
+
+    hintEl.textContent = `Aberto das ${openTime} às ${closeTime} (horários fora do expediente não são exibidos).`;
+}
 
 /* --- LÓGICA DE FILTRAGEM DE FEIRAS --- */
 function toggleDistanceFilter(distance, btnElement) {
@@ -286,15 +599,21 @@ function filterFairsList() {
 
     container.innerHTML = filteredFairs.map(fairName => {
         const fair = fairsDatabase[fairName];
+        const fairMedia = customImages.fairs[fairName];
+        const hasCover = fairMedia && fairMedia.banner && fairMedia.banner.trim() !== '';
+
         return `
-            <div class="fair-detail-card fair-btn-card" onclick="openFairDetailScreen('${fairName}')">
-                <div class="fair-card-header">
-                    <h3 class="fair-title">${fairName}</h3>
-                    <span class="day-badge">${fair.dayBadge}</span>
-                </div>
-                <div class="fair-card-body">
-                    <p><i class="fas fa-map-marker-alt"></i> ${fair.address} • <strong>${fair.distanceKm} km</strong></p>
-                    <p><i class="fas fa-truck"></i> Entrega: <strong>R$ ${fair.freightCost.toFixed(2).replace('.', ',')}</strong></p>
+            <div class="fair-detail-card fair-btn-card ${hasCover ? 'has-cover' : ''}" onclick="openFairDetailScreen('${fairName}')">
+                ${hasCover ? `<div class="fair-card-cover" style="background-image: url('${fairMedia.banner}');"></div>` : ''}
+                <div class="${hasCover ? 'fair-card-content' : ''}">
+                    <div class="fair-card-header">
+                        <h3 class="fair-title">${fairName}</h3>
+                        <span class="day-badge">${fair.dayBadge}</span>
+                    </div>
+                    <div class="fair-card-body">
+                        <p><i class="fas fa-map-marker-alt"></i> ${fair.address} • <strong>${fair.distanceKm} km</strong></p>
+                        <p><i class="fas fa-truck"></i> Entrega: <strong>R$ ${fair.freightCost.toFixed(2).replace('.', ',')}</strong></p>
+                    </div>
                 </div>
             </div>
         `;
@@ -357,6 +676,10 @@ function saveUserProfile(event) {
     userProfileData.phone = document.getElementById('user-phone-input').value;
     userProfileData.address = document.getElementById('user-address-input').value;
 
+    if (savedAddresses.length > 0) {
+        savedAddresses[0].street = userProfileData.address;
+    }
+
     document.getElementById('header-user-name').textContent = `Olá, ${userProfileData.name}!`;
     document.getElementById('profile-display-name').textContent = userProfileData.name;
     document.getElementById('profile-display-email').textContent = userProfileData.email;
@@ -368,6 +691,7 @@ function saveUserProfile(event) {
 function toggleNotificationsModal() {
     const modal = document.getElementById('notifications-modal');
     if (modal.classList.contains('hidden')) {
+        unreadNotificationsCount = 0;
         renderNotificationsUI();
         modal.classList.remove('hidden');
     } else {
@@ -386,9 +710,13 @@ function renderNotificationsUI() {
     const badge = document.getElementById('notification-badge');
 
     if (badge) {
-        badge.textContent = notificationsList.length;
-        if (notificationsList.length === 0) badge.classList.add('hidden');
-        else badge.classList.remove('hidden');
+        if (unreadNotificationsCount <= 0) {
+            badge.textContent = '';
+            badge.classList.add('hidden');
+        } else {
+            badge.textContent = unreadNotificationsCount;
+            badge.classList.remove('hidden');
+        }
     }
 
     if (notificationsList.length === 0) {
@@ -428,7 +756,6 @@ function showToast(message) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Navegação Principal
     const navItems = document.querySelectorAll('.bottom-nav .nav-item');
     const screens = document.querySelectorAll('.screen');
 
@@ -447,7 +774,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Filtros Expansíveis
     const toggleFairsFilterBtn = document.getElementById('toggle-fairs-filter-btn');
     const fairsDropdownFilter = document.getElementById('fairs-dropdown-filter');
     if (toggleFairsFilterBtn && fairsDropdownFilter) {
@@ -456,7 +782,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Modal de Quantidade
     const qtyModal = document.getElementById('quantity-modal');
     const closeQtyModalBtn = document.getElementById('close-qty-modal-btn');
     const cancelQtyModalBtn = document.getElementById('cancel-qty-modal-btn');
@@ -503,6 +828,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    renderHomeScreen();
+    renderNotificationsUI();
     renderOrdersUI();
     filterFairsList();
 });
@@ -510,6 +837,18 @@ document.addEventListener('DOMContentLoaded', () => {
 function openFairDetailScreen(fairName) {
     currentFairName = fairName;
     document.getElementById('selected-fair-title').textContent = fairName;
+
+    const bannerEl = document.getElementById('fair-detail-banner');
+    const fairMedia = customImages.fairs[fairName];
+    if (bannerEl) {
+        if (fairMedia && fairMedia.banner && fairMedia.banner.trim() !== '') {
+            bannerEl.style.backgroundImage = `url('${fairMedia.banner}')`;
+            bannerEl.classList.remove('hidden');
+        } else {
+            bannerEl.classList.add('hidden');
+        }
+    }
+
     switchFairSubtab('products');
 
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -595,7 +934,7 @@ function renderFairProducts(fairName) {
     productsContainer.innerHTML = allProducts.map(p => `
         <div class="stall-product-card-page" data-type="${p.type || ''}">
             <div class="product-icon-box">
-                <i class="fas ${p.icon || 'fa-apple-alt'}"></i>
+                ${renderProductMedia(p.name, p.icon)}
             </div>
             
             <div class="product-info-page">
@@ -628,49 +967,84 @@ function renderFairStalls(fairName) {
         return;
     }
 
-    stallsContainer.innerHTML = fairData.stalls.map(stall => `
-        <div class="stall-card" onclick="filterByStallProducts('${stall.name}')">
-            <div class="stall-icon"><i class="fas fa-store"></i></div>
-            <div class="stall-info">
-                <h3>${stall.name}</h3>
-                <p>${stall.desc}</p>
+    stallsContainer.innerHTML = fairData.stalls.map(stall => {
+        const profile = stallProfilesDatabase[stall.name];
+        const fallbackIcon = profile ? profile.icon : 'fa-store';
+        return `
+            <div class="stall-card" onclick="openStallProfile('${stall.name}', '${stall.desc}')">
+                <div class="stall-icon">${renderStallAvatarMedia(stall.name, fallbackIcon)}</div>
+                <div class="stall-info">
+                    <h3>${stall.name}</h3>
+                    <p>${stall.desc}</p>
+                </div>
+                <i class="fas fa-chevron-right arrow-icon"></i>
             </div>
-            <i class="fas fa-chevron-right arrow-icon"></i>
-        </div>
-    `).join('');
+        `;
+    }).join('');
 }
 
-function filterByStallProducts(stallName) {
-    const productsContainer = document.getElementById('fair-products-container');
+function openStallProfile(stallName, fallbackDesc) {
+    const fairData = fairsDatabase[currentFairName];
+    const profile = stallProfilesDatabase[stallName] || {
+        tag: fallbackDesc || 'Tenda Parceira',
+        icon: 'fa-store',
+        bannerGradient: 'linear-gradient(135deg, #2e7d32 0%, #66bb6a 100%)',
+        bio: 'Produtos frescos e selecionados diretamente do produtor local para você.',
+        days: fairData ? fairData.dayBadge : 'Sábado',
+        hours: '07:00 às 13:00'
+    };
+
+    document.getElementById('stall-profile-name').textContent = stallName;
+    document.getElementById('stall-profile-tag').textContent = profile.tag;
+    document.getElementById('stall-profile-bio').textContent = profile.bio;
+    document.getElementById('stall-profile-days').textContent = profile.days;
+    document.getElementById('stall-profile-hours').textContent = profile.hours;
+
+    const bannerEl = document.getElementById('stall-profile-banner');
+    const stallMedia = customImages.stalls[stallName];
+    if (stallMedia && stallMedia.banner && stallMedia.banner.trim() !== '') {
+        bannerEl.style.background = `url('${stallMedia.banner}') center/cover no-repeat`;
+    } else {
+        bannerEl.style.background = profile.bannerGradient;
+    }
+
+    const avatarEl = document.getElementById('stall-profile-avatar');
+    avatarEl.innerHTML = renderStallAvatarMedia(stallName, profile.icon);
+
+    const productsListEl = document.getElementById('stall-profile-products-list');
     const products = stallProductsDatabase[stallName] || [];
 
-    switchFairSubtab('products');
+    if (products.length === 0) {
+        productsListEl.innerHTML = `<div class="empty-list"><p>Nenhum produto cadastrado nesta tenda.</p></div>`;
+    } else {
+        productsListEl.innerHTML = products.map(p => `
+            <div class="stall-product-card-page">
+                <div class="product-icon-box">
+                    ${renderProductMedia(p.name, p.icon)}
+                </div>
+                
+                <div class="product-info-page">
+                    <span class="p-stall-tag"><i class="fas fa-store"></i> ${stallName}</span>
+                    <span class="p-name-page">${p.name}</span>
+                    <span class="p-price-page">R$ ${p.price.toFixed(2).replace('.', ',')} <small>/kg</small></span>
+                </div>
 
-    productsContainer.innerHTML = products.map(p => `
-        <div class="stall-product-card-page" data-type="${p.type || ''}">
-            <div class="product-icon-box">
-                <i class="fas ${p.icon || 'fa-apple-alt'}"></i>
+                <button class="btn-add-cart-circle" onclick="openQuantityModal('${p.name}', ${p.price}, '${stallName}', '${p.icon || 'fa-apple-alt'}', '${p.type || 'Frutas'}')">
+                    <i class="fas fa-plus"></i>
+                </button>
             </div>
-            
-            <div class="product-info-page">
-                <span class="p-stall-tag"><i class="fas fa-store"></i> ${stallName}</span>
-                <span class="p-name-page">${p.name}</span>
-                <span class="p-price-page">R$ ${p.price.toFixed(2).replace('.', ',')} <small>/kg</small></span>
-            </div>
+        `).join('');
+    }
 
-            <button class="btn-add-cart-circle" onclick="openQuantityModal('${p.name}', ${p.price}, '${stallName}', '${p.icon || 'fa-apple-alt'}', '${p.type || 'Frutas'}')">
-                <i class="fas fa-plus"></i>
-            </button>
-        </div>
-    `).join('');
+    const profileScreen = document.getElementById('stall-profile-screen');
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    profileScreen.classList.add('active');
+    profileScreen.scrollTop = 0;
+}
 
-    const allChips = document.querySelectorAll('.fair-cat-chip');
-    let activeBtn = null;
-    allChips.forEach(chip => {
-        const chipText = chip.querySelector('span') ? chip.querySelector('span').textContent.trim() : '';
-        if (chipText === activeCategoryFilter) activeBtn = chip;
-    });
-    filterProductsByCategory(activeCategoryFilter, activeBtn);
+function backToFairDetail() {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('fair-detail-screen').classList.add('active');
 }
 
 /* --- FUNÇÃO PARA ABRIR O MODAL DE ADICIONAR AO CARRINHO --- */
@@ -689,6 +1063,53 @@ function openQuantityModal(name, price, stallName, icon, type) {
     document.getElementById('quantity-modal').classList.remove('hidden');
 }
 
+/* --- ALTERNAR ENTRE ENTREGA E RETIRADA NO CARRINHO --- */
+function setDeliveryMethod(method) {
+    deliveryMethod = method;
+
+    const btnDelivery = document.getElementById('btn-mode-delivery');
+    const btnPickup = document.getElementById('btn-mode-pickup');
+    const pickupBox = document.getElementById('pickup-time-box');
+
+    if (method === 'delivery') {
+        btnDelivery.classList.add('active');
+        btnPickup.classList.remove('active');
+        pickupBox.classList.add('hidden');
+    } else {
+        btnPickup.classList.add('active');
+        btnDelivery.classList.remove('active');
+        pickupBox.classList.remove('hidden');
+        updatePickupTimeBounds();
+    }
+
+    updateCartUI();
+}
+
+function calculateCartTotals() {
+    let subtotal = 0;
+    const uniqueFairs = new Set();
+
+    cart.forEach(item => {
+        subtotal += item.price;
+        uniqueFairs.add(item.fairName);
+    });
+
+    let totalFreight = 0;
+    if (deliveryMethod === 'delivery') {
+        uniqueFairs.forEach(fairName => {
+            const fairData = fairsDatabase[fairName] || { distanceKm: 2.0, freightCost: 6.00 };
+            totalFreight += fairData.freightCost;
+        });
+    }
+
+    return {
+        subtotal,
+        totalFreight,
+        total: subtotal + totalFreight,
+        uniqueFairs
+    };
+}
+
 function updateCartUI() {
     const container = document.getElementById('cart-items-container');
     const emptyMsg = document.getElementById('empty-cart-msg');
@@ -705,53 +1126,54 @@ function updateCartUI() {
     emptyMsg.classList.add('hidden');
     summary.classList.remove('hidden');
 
-    let subtotal = 0;
-    const uniqueFairs = new Set();
+    if (deliveryMethod === 'pickup') {
+        updatePickupTimeBounds();
+    }
 
-    container.innerHTML = cart.map((item, index) => {
-        subtotal += item.price;
-        uniqueFairs.add(item.fairName);
-
-        return `
-            <div class="cart-item">
-                <div class="cart-item-icon-box">
-                    <i class="fas ${item.icon || 'fa-apple-alt'}"></i>
-                </div>
-
-                <div class="cart-item-info">
-                    <h4>${item.name}</h4>
-                    <span class="cart-item-stall"><i class="fas fa-store"></i> ${item.stallName}</span>
-                    <p>${item.amount}${item.unit} • R$ ${item.price.toFixed(2).replace('.', ',')}</p>
-                </div>
-
-                <button class="action-btn delete-btn" onclick="removeFromCart(${index})">
-                    <i class="fas fa-trash"></i>
-                </button>
+    container.innerHTML = cart.map((item, index) => `
+        <div class="cart-item">
+            <div class="cart-item-icon-box">
+                ${renderProductMedia(item.name, item.icon)}
             </div>
-        `;
-    }).join('');
 
-    let totalFreight = 0;
-    let freightBreakdownHTML = '';
+            <div class="cart-item-info">
+                <h4>${item.name}</h4>
+                <span class="cart-item-stall"><i class="fas fa-store"></i> ${item.stallName}</span>
+                <p>${item.amount}${item.unit} • R$ ${item.price.toFixed(2).replace('.', ',')}</p>
+            </div>
 
-    uniqueFairs.forEach(fairName => {
-        const fairData = fairsDatabase[fairName] || { distanceKm: 2.0, freightCost: 6.00 };
-        totalFreight += fairData.freightCost;
+            <button class="action-btn delete-btn" onclick="removeFromCart(${index})">
+                <i class="fas fa-trash"></i>
+            </button>
+        </div>
+    `).join('');
 
-        freightBreakdownHTML += `
+    const { subtotal, totalFreight, total, uniqueFairs } = calculateCartTotals();
+
+    if (deliveryMethod === 'delivery') {
+        let freightBreakdownHTML = '';
+        uniqueFairs.forEach(fairName => {
+            const fairData = fairsDatabase[fairName] || { distanceKm: 2.0, freightCost: 6.00 };
+            freightBreakdownHTML += `
+                <div class="freight-item">
+                    <span><i class="fas fa-map-marker-alt"></i> ${fairName} (${fairData.distanceKm} km)</span>
+                    <span>R$ ${fairData.freightCost.toFixed(2).replace('.', ',')}</span>
+                </div>
+            `;
+        });
+        freightDetailsContainer.innerHTML = freightBreakdownHTML;
+        document.getElementById('freight-total-val').textContent = `R$ ${totalFreight.toFixed(2).replace('.', ',')}`;
+    } else {
+        freightDetailsContainer.innerHTML = `
             <div class="freight-item">
-                <span><i class="fas fa-map-marker-alt"></i> ${fairName} (${fairData.distanceKm} km)</span>
-                <span>R$ ${fairData.freightCost.toFixed(2).replace('.', ',')}</span>
+                <span><i class="fas fa-store"></i> Retirada presencial na feira</span>
+                <span style="color: #2e7d32; font-weight: 600;">Grátis</span>
             </div>
         `;
-    });
-
-    freightDetailsContainer.innerHTML = freightBreakdownHTML;
-
-    const total = subtotal + totalFreight;
+        document.getElementById('freight-total-val').textContent = 'R$ 0,00';
+    }
 
     document.getElementById('subtotal-val').textContent = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
-    document.getElementById('freight-total-val').textContent = `R$ ${totalFreight.toFixed(2).replace('.', ',')}`;
     document.getElementById('total-val').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
 }
 
@@ -767,20 +1189,133 @@ function clearCart() {
     showToast("Carrinho limpo com sucesso.");
 }
 
-/* --- FLUXO DE CHECKOUT E SELEÇÃO DE PAGAMENTO --- */
-function checkoutOrder() {
+/* --- AVANÇAR DO CARRINHO (ENTREGA -> ENDEREÇO | RETIRADA -> PAGAMENTO) --- */
+function proceedFromCart() {
     if (cart.length === 0) return;
 
-    let subtotal = cart.reduce((sum, item) => sum + item.price, 0);
-    const uniqueFairs = new Set(cart.map(i => i.fairName));
-    let totalFreight = 0;
-    uniqueFairs.forEach(fairName => {
-        const fairData = fairsDatabase[fairName] || { freightCost: 6.00 };
-        totalFreight += fairData.freightCost;
+    if (deliveryMethod === 'pickup') {
+        const timeInput = document.getElementById('pickup-time-input');
+        pickupTime = timeInput ? timeInput.value : '';
+
+        if (!pickupTime) {
+            showToast("Por favor, informe o horário escolhido para retirada.");
+            if (timeInput) timeInput.focus();
+            return;
+        }
+
+        const { openTime, closeTime } = getAllowedPickupWindow();
+        if (pickupTime < openTime || pickupTime > closeTime) {
+            showToast(`Retirada permitida apenas entre ${openTime} e ${closeTime}.`);
+            if (timeInput) timeInput.focus();
+            return;
+        }
+
+        goToPaymentScreen();
+    } else {
+        openAddressScreen();
+    }
+}
+
+/* --- TELA DE ENDEREÇOS DE ENTREGA --- */
+function openAddressScreen() {
+    renderSavedAddresses();
+    document.getElementById('new-address-form').classList.add('hidden');
+    document.getElementById('btn-show-new-address').classList.remove('hidden');
+
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('address-screen').classList.add('active');
+}
+
+function renderSavedAddresses() {
+    const listEl = document.getElementById('saved-addresses-list');
+    if (!listEl) return;
+
+    listEl.innerHTML = savedAddresses.map(addr => {
+        const isSelected = addr.id === selectedAddressId;
+        return `
+            <div class="address-option-card ${isSelected ? 'selected' : ''}" onclick="selectDeliveryAddress(${addr.id})">
+                <div class="address-radio-circle">
+                    <div class="address-radio-dot"></div>
+                </div>
+                <div class="address-option-details">
+                    <strong><i class="fas fa-map-marker-alt" style="color: #2e7d32;"></i> ${addr.label}</strong>
+                    <p>${addr.street}</p>
+                    ${addr.complement ? `<small>${addr.complement}</small>` : ''}
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function selectDeliveryAddress(id) {
+    selectedAddressId = id;
+    renderSavedAddresses();
+}
+
+function toggleNewAddressForm() {
+    const form = document.getElementById('new-address-form');
+    const btn = document.getElementById('btn-show-new-address');
+
+    if (form.classList.contains('hidden')) {
+        form.classList.remove('hidden');
+        btn.classList.add('hidden');
+    } else {
+        form.classList.add('hidden');
+        btn.classList.remove('hidden');
+    }
+}
+
+function saveNewAddress(event) {
+    event.preventDefault();
+    const label = document.getElementById('new-addr-label').value.trim();
+    const street = document.getElementById('new-addr-street').value.trim();
+    const complement = document.getElementById('new-addr-comp').value.trim();
+
+    if (!label || !street) return;
+
+    const newId = Date.now();
+    savedAddresses.push({
+        id: newId,
+        label,
+        street,
+        complement
     });
 
-    const total = subtotal + totalFreight;
+    selectedAddressId = newId;
+
+    document.getElementById('new-addr-label').value = '';
+    document.getElementById('new-addr-street').value = '';
+    document.getElementById('new-addr-comp').value = '';
+
+    toggleNewAddressForm();
+    renderSavedAddresses();
+    showToast("Novo endereço adicionado!");
+}
+
+/* --- FLUXO DE CHECKOUT E SELEÇÃO DE PAGAMENTO --- */
+function goToPaymentScreen() {
+    const { total } = calculateCartTotals();
     document.getElementById('checkout-total-val').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+
+    const summaryBox = document.getElementById('checkout-fulfillment-summary');
+    if (deliveryMethod === 'delivery') {
+        const chosenAddr = savedAddresses.find(a => a.id === selectedAddressId) || savedAddresses[0];
+        summaryBox.innerHTML = `
+            <i class="fas fa-truck"></i>
+            <div>
+                <strong>Entrega em: ${chosenAddr.label}</strong>
+                <span>${chosenAddr.street}${chosenAddr.complement ? ` (${chosenAddr.complement})` : ''}</span>
+            </div>
+        `;
+    } else {
+        summaryBox.innerHTML = `
+            <i class="fas fa-walking"></i>
+            <div>
+                <strong>Retirada na Feira</strong>
+                <span>Horário agendado: <strong>${pickupTime}</strong></span>
+            </div>
+        `;
+    }
 
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById('payment-screen').classList.add('active');
@@ -791,21 +1326,31 @@ function backToCart() {
     document.getElementById('cart-screen').classList.add('active');
 }
 
-function confirmPaymentAndOrder() {
-    let subtotal = cart.reduce((sum, item) => sum + item.price, 0);
-    const uniqueFairs = new Set(cart.map(i => i.fairName));
-    let totalFreight = 0;
-    uniqueFairs.forEach(fairName => {
-        const fairData = fairsDatabase[fairName] || { freightCost: 6.00 };
-        totalFreight += fairData.freightCost;
-    });
+function backFromPayment() {
+    if (deliveryMethod === 'delivery') {
+        openAddressScreen();
+    } else {
+        backToCart();
+    }
+}
 
+function confirmPaymentAndOrder() {
+    const { total } = calculateCartTotals();
     const orderId = `#${Math.floor(1000 + Math.random() * 9000)}`;
+
+    let fulfillmentInfo = '';
+    if (deliveryMethod === 'delivery') {
+        const chosenAddr = savedAddresses.find(a => a.id === selectedAddressId) || savedAddresses[0];
+        fulfillmentInfo = `Entrega: ${chosenAddr.street}`;
+    } else {
+        fulfillmentInfo = `Retirada na feira às ${pickupTime}`;
+    }
 
     const newOrder = {
         id: orderId,
         date: 'Hoje às ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        total: subtotal + totalFreight,
+        total: total,
+        fulfillmentInfo: fulfillmentInfo,
         items: [...cart]
     };
 
@@ -815,10 +1360,12 @@ function confirmPaymentAndOrder() {
         id: Date.now(),
         title: `Pedido ${orderId} Realizado!`,
         time: 'Agora',
-        desc: 'Seu pedido foi recebido e está em preparação pelos feirantes.',
+        desc: `${fulfillmentInfo}. Seu pedido já está com os feirantes.`,
         icon: 'fa-shopping-basket',
         color: '#2e7d32'
     });
+
+    unreadNotificationsCount += 1;
 
     cart = [];
     updateCartUI();
@@ -870,6 +1417,8 @@ function renderOrdersUI() {
                     <span class="order-status-badge badge-prep"><i class="fas fa-spinner fa-spin"></i> Em Preparação</span>
                 </div>
 
+                ${order.fulfillmentInfo ? `<div class="order-fulfillment-tag"><i class="fas fa-info-circle"></i> ${order.fulfillmentInfo}</div>` : ''}
+
                 <div class="order-items-preview">
                     ${order.items.map(i => `• ${i.amount}${i.unit} ${i.name} (${i.stallName})`).join('<br>')}
                 </div>
@@ -894,6 +1443,8 @@ function renderOrdersUI() {
                     </div>
                     <span class="order-status-badge badge-done"><i class="fas fa-check-circle"></i> Entregue</span>
                 </div>
+
+                ${order.fulfillmentInfo ? `<div class="order-fulfillment-tag"><i class="fas fa-info-circle"></i> ${order.fulfillmentInfo}</div>` : ''}
 
                 <div class="order-items-preview">
                     ${order.items.map(i => `• ${i.amount}${i.unit} ${i.name} (${i.stallName})`).join('<br>')}
