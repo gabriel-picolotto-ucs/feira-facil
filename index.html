@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Feira Fácil</title>
-    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="style.css?v=12">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
@@ -38,50 +38,50 @@
             <section class="section-container">
                 <div class="section-header">
                     <h3>Categorias</h3>
-                    <a href="#" class="see-all" onclick="selectHomeCategory('Todos')">Ver todas</a>
+                    <a href="#" class="see-all" onclick="openAllProductsScreen('Todos')">Ver todas</a>
                 </div>
                 <div class="horizontal-scroll-list custom-scroll">
-                    <button class="category-card" onclick="selectHomeCategory('Frutas')">
+                    <button class="category-card" onclick="openAllProductsScreen('Frutas')">
                         <div class="category-icon"><i class="fas fa-apple-alt"></i></div>
                         <span>Frutas</span>
                     </button>
-                    <button class="category-card" onclick="selectHomeCategory('Verduras')">
+                    <button class="category-card" onclick="openAllProductsScreen('Verduras')">
                         <div class="category-icon"><i class="fas fa-leaf"></i></div>
                         <span>Verduras</span>
                     </button>
-                    <button class="category-card" onclick="selectHomeCategory('Legumes')">
+                    <button class="category-card" onclick="openAllProductsScreen('Legumes')">
                         <div class="category-icon"><i class="fas fa-carrot"></i></div>
                         <span>Legumes</span>
                     </button>
-                    <button class="category-card" onclick="selectHomeCategory('Laticínios')">
+                    <button class="category-card" onclick="openAllProductsScreen('Laticínios')">
                         <div class="category-icon"><i class="fas fa-cheese"></i></div>
                         <span>Laticínios</span>
                     </button>
-                    <button class="category-card" onclick="selectHomeCategory('Padaria')">
+                    <button class="category-card" onclick="openAllProductsScreen('Padaria')">
                         <div class="category-icon"><i class="fas fa-bread-slice"></i></div>
                         <span>Padaria</span>
                     </button>
-                    <button class="category-card" onclick="selectHomeCategory('Temperos')">
+                    <button class="category-card" onclick="openAllProductsScreen('Temperos')">
                         <div class="category-icon"><i class="fas fa-pepper-hot"></i></div>
                         <span>Temperos</span>
                     </button>
-                    <button class="category-card" onclick="selectHomeCategory('Grãos')">
+                    <button class="category-card" onclick="openAllProductsScreen('Grãos')">
                         <div class="category-icon"><i class="fas fa-seedling"></i></div>
                         <span>Grãos</span>
                     </button>
                 </div>
             </section>
 
-            <!-- Produtos em Destaque (Renderizados via JS para usar suas imagens) -->
+            <!-- Produtos em Destaque -->
             <section class="section-container">
                 <div class="section-header">
                     <h3>Produtos em Destaque</h3>
-                    <a href="#" class="see-all" onclick="selectHomeCategory('Todos')">Ver todos</a>
+                    <a href="#" class="see-all" onclick="openAllProductsScreen('Todos')">Ver todos</a>
                 </div>
                 <div id="home-featured-products" class="horizontal-scroll-list custom-scroll"></div>
             </section>
 
-            <!-- Próximas Feiras (Renderizadas via JS para usar suas imagens) -->
+            <!-- Próximas Feiras -->
             <section class="section-container">
                 <div class="section-header">
                     <h3>Feiras Próximas</h3>
@@ -89,6 +89,54 @@
                 </div>
                 <div id="home-nearby-fairs" class="fairs-list"></div>
             </section>
+        </main>
+
+        <!-- TELA 1.5: TODOS OS PRODUTOS / PRODUTOS POR CATEGORIA (TODAS AS FEIRAS) -->
+        <main id="all-products-screen" class="screen">
+            <div class="screen-title-bar-centered">
+                <button class="back-btn" onclick="backToHome()"><i class="fas fa-arrow-left"></i></button>
+                <h2 id="all-products-title" class="centered-title">Todos os Produtos</h2>
+                <div class="title-spacer"></div>
+            </div>
+
+            <!-- Filtro de Categorias Global -->
+            <div id="global-categories-filter" class="fair-categories-filter custom-scroll">
+                <button class="category-card global-cat-chip active" onclick="filterGlobalProducts('Todos', this)">
+                    <div class="category-icon"><i class="fas fa-th-large"></i></div>
+                    <span>Todos</span>
+                </button>
+                <button class="category-card global-cat-chip" onclick="filterGlobalProducts('Frutas', this)">
+                    <div class="category-icon"><i class="fas fa-apple-alt"></i></div>
+                    <span>Frutas</span>
+                </button>
+                <button class="category-card global-cat-chip" onclick="filterGlobalProducts('Verduras', this)">
+                    <div class="category-icon"><i class="fas fa-leaf"></i></div>
+                    <span>Verduras</span>
+                </button>
+                <button class="category-card global-cat-chip" onclick="filterGlobalProducts('Legumes', this)">
+                    <div class="category-icon"><i class="fas fa-carrot"></i></div>
+                    <span>Legumes</span>
+                </button>
+                <button class="category-card global-cat-chip" onclick="filterGlobalProducts('Laticínios', this)">
+                    <div class="category-icon"><i class="fas fa-cheese"></i></div>
+                    <span>Laticínios</span>
+                </button>
+                <button class="category-card global-cat-chip" onclick="filterGlobalProducts('Padaria', this)">
+                    <div class="category-icon"><i class="fas fa-bread-slice"></i></div>
+                    <span>Padaria</span>
+                </button>
+                <button class="category-card global-cat-chip" onclick="filterGlobalProducts('Temperos', this)">
+                    <div class="category-icon"><i class="fas fa-pepper-hot"></i></div>
+                    <span>Temperos</span>
+                </button>
+                <button class="category-card global-cat-chip" onclick="filterGlobalProducts('Grãos', this)">
+                    <div class="category-icon"><i class="fas fa-seedling"></i></div>
+                    <span>Grãos</span>
+                </button>
+            </div>
+
+            <!-- Lista de Todos os Produtos (sem filtro por feira) -->
+            <div id="global-products-container" class="stall-products-page-list"></div>
         </main>
 
         <!-- TELA 2: FEIRAS -->
@@ -145,6 +193,9 @@
             <!-- Banner Opcional da Feira -->
             <div id="fair-detail-banner" class="fair-detail-banner hidden"></div>
 
+            <!-- Aviso se a feira estiver fechada -->
+            <div id="fair-closed-notice" class="closed-banner-notice hidden"></div>
+
             <!-- Abas do Topo: Produtos vs Tendas -->
             <div class="fair-subtabs">
                 <button id="tab-btn-products" class="fair-tab-btn active" onclick="switchFairSubtab('products')">
@@ -200,7 +251,6 @@
 
         <!-- TELA 3.5: PERFIL DA TENDA -->
         <main id="stall-profile-screen" class="screen">
-            <!-- Banner e Foto de Perfil da Tenda -->
             <div class="stall-profile-hero">
                 <button class="stall-banner-back-btn" onclick="backToFairDetail()" aria-label="Voltar">
                     <i class="fas fa-arrow-left"></i>
@@ -213,13 +263,12 @@
                 </div>
             </div>
 
-            <!-- Informações da Tenda -->
             <div class="stall-profile-info">
                 <h2 id="stall-profile-name" class="stall-profile-name">Nome da Tenda</h2>
                 <span id="stall-profile-tag" class="stall-profile-badge">Categoria • Tenda nº 00</span>
+                <div id="stall-profile-status-pill" class="status-pill status-open">Aberta agora</div>
                 <p id="stall-profile-bio" class="stall-profile-bio">Descrição da tenda.</p>
 
-                <!-- Cartão de Funcionamento (Dias e Horários) -->
                 <div class="stall-schedule-card">
                     <div class="schedule-row">
                         <i class="fas fa-calendar-alt"></i>
@@ -239,66 +288,99 @@
                 </div>
             </div>
 
-            <!-- Produtos da Tenda -->
             <div class="section-header" style="margin-top: 20px;">
                 <h3>Produtos desta Tenda</h3>
             </div>
             <div id="stall-profile-products-list" class="stall-products-page-list"></div>
         </main>
 
-        <!-- TELA 4: CARRINHO -->
+        <!-- TELA 4: CARRINHO E RESERVAS -->
         <main id="cart-screen" class="screen">
             <div class="screen-title-bar">
                 <h2>Meu Carrinho</h2>
-                <button class="btn-clear-cart" onclick="clearCart()"><i class="fas fa-trash-alt"></i> Limpar</button>
+                <button id="btn-clear-active-tab" class="btn-clear-cart" onclick="clearCurrentCartTab()">
+                    <i class="fas fa-trash-alt"></i> Limpar
+                </button>
             </div>
 
-            <div id="cart-items-container" class="cart-items-list"></div>
-
-            <div id="empty-cart-msg" class="empty-list">
-                <i class="fas fa-shopping-cart"></i>
-                <p>Seu carrinho está vazio.</p>
-                <span>Navegue pelas feiras e tendas para adicionar produtos.</span>
+            <!-- ABAS: CARRINHO VS RESERVAS -->
+            <div class="cart-subtabs">
+                <button id="cart-tab-btn-buy" class="cart-tab-btn active" onclick="switchCartSubtab('buy')">
+                    <i class="fas fa-shopping-cart"></i> Carrinho <span id="cart-count-pill" class="tab-pill">0</span>
+                </button>
+                <button id="cart-tab-btn-reservations" class="cart-tab-btn" onclick="switchCartSubtab('reservations')">
+                    <i class="fas fa-bookmark"></i> Reservas <span id="reservations-count-pill" class="tab-pill">0</span>
+                </button>
             </div>
 
-            <div id="cart-summary" class="cart-summary hidden">
-                <!-- SELETOR ENTREGA VS RETIRADA -->
-                <div class="delivery-mode-wrapper">
-                    <label class="delivery-mode-label">Como deseja receber seu pedido?</label>
-                    <div class="delivery-mode-tabs">
-                        <button type="button" id="btn-mode-delivery" class="delivery-mode-btn active" onclick="setDeliveryMethod('delivery')">
-                            <i class="fas fa-truck"></i> Entrega
-                        </button>
-                        <button type="button" id="btn-mode-pickup" class="delivery-mode-btn" onclick="setDeliveryMethod('pickup')">
-                            <i class="fas fa-walking"></i> Retirada na Feira
-                        </button>
+            <!-- CONTEÚDO ABA 1: CARRINHO NORMAL -->
+            <div id="cart-buy-section">
+                <div id="cart-items-container" class="cart-items-list"></div>
+
+                <div id="empty-cart-msg" class="empty-list">
+                    <i class="fas fa-shopping-cart"></i>
+                    <p>Seu carrinho está vazio.</p>
+                    <span>Navegue pelas feiras e tendas para adicionar produtos.</span>
+                </div>
+
+                <div id="cart-summary" class="cart-summary hidden">
+                    <div class="delivery-mode-wrapper">
+                        <label class="delivery-mode-label">Como deseja receber seu pedido?</label>
+                        <div class="delivery-mode-tabs">
+                            <button type="button" id="btn-mode-delivery" class="delivery-mode-btn active" onclick="setDeliveryMethod('delivery')">
+                                <i class="fas fa-truck"></i> Entrega
+                            </button>
+                            <button type="button" id="btn-mode-pickup" class="delivery-mode-btn" onclick="setDeliveryMethod('pickup')">
+                                <i class="fas fa-walking"></i> Retirada na Feira
+                            </button>
+                        </div>
+
+                        <div id="pickup-time-box" class="pickup-time-box hidden">
+                            <label for="pickup-time-input"><i class="fas fa-clock"></i> Horário escolhido para retirada</label>
+                            <select id="pickup-time-input" class="pickup-time-input"></select>
+                            <small id="pickup-hours-hint">Apenas horários de funcionamento disponíveis.</small>
+                        </div>
                     </div>
 
-                    <!-- CAMPO DE HORÁRIO (APARECE APENAS NA RETIRADA) -->
-                    <div id="pickup-time-box" class="pickup-time-box hidden">
-                        <label for="pickup-time-input"><i class="fas fa-clock"></i> Horário escolhido para retirada</label>
-                        <select id="pickup-time-input" class="pickup-time-input"></select>
-                        <small id="pickup-hours-hint">Apenas horários de funcionamento disponíveis.</small>
+                    <div class="summary-line">
+                        <span>Subtotal</span>
+                        <span id="subtotal-val">R$ 0,00</span>
                     </div>
+
+                    <div id="freight-details-container" class="freight-breakdown-list"></div>
+
+                    <div class="summary-line">
+                        <span>Frete Total</span>
+                        <span id="freight-total-val">R$ 0,00</span>
+                    </div>
+
+                    <div class="summary-line total">
+                        <span>Total</span>
+                        <span id="total-val">R$ 0,00</span>
+                    </div>
+                    <button class="btn-checkout" onclick="proceedFromCart()">Finalizar Pedido</button>
+                </div>
+            </div>
+
+            <!-- CONTEÚDO ABA 2: RESERVAS -->
+            <div id="cart-reservations-section" class="hidden">
+                <div class="reservations-info-card">
+                    <div class="reservations-info-text">
+                        <i class="fas fa-clock"></i>
+                        <span>Produtos reservados enquanto a tenda está fechada. Assim que abrir, finalize sua compra aqui.</span>
+                    </div>
+                    <button type="button" id="btn-simulate-open" class="btn-simulate-toggle" onclick="toggleSimulateAllOpen()">
+                        <i class="fas fa-door-open"></i> Simular Abertura
+                    </button>
                 </div>
 
-                <div class="summary-line">
-                    <span>Subtotal</span>
-                    <span id="subtotal-val">R$ 0,00</span>
-                </div>
+                <div id="reservations-items-container" class="cart-items-list"></div>
 
-                <div id="freight-details-container" class="freight-breakdown-list"></div>
-
-                <div class="summary-line">
-                    <span>Frete Total</span>
-                    <span id="freight-total-val">R$ 0,00</span>
+                <div id="empty-reservations-msg" class="empty-list">
+                    <i class="fas fa-bookmark"></i>
+                    <p>Nenhuma reserva no momento.</p>
+                    <span>Quando uma feira ou tenda estiver fechada, você poderá reservar seus produtos favoritos.</span>
                 </div>
-
-                <div class="summary-line total">
-                    <span>Total</span>
-                    <span id="total-val">R$ 0,00</span>
-                </div>
-                <button class="btn-checkout" onclick="proceedFromCart()">Finalizar Pedido</button>
             </div>
         </main>
 
@@ -313,15 +395,12 @@
             <div class="checkout-container">
                 <p class="section-helper-text">Selecione o endereço onde deseja receber suas compras:</p>
 
-                <!-- Lista de Endereços Salvos -->
                 <div id="saved-addresses-list" class="address-options-list"></div>
 
-                <!-- Botão para abrir formulário de novo endereço -->
                 <button type="button" id="btn-show-new-address" class="btn-add-new-address" onclick="toggleNewAddressForm()">
                     <i class="fas fa-plus-circle"></i> Adicionar novo endereço
                 </button>
 
-                <!-- Formulário de Novo Endereço -->
                 <form id="new-address-form" class="new-address-card hidden" onsubmit="saveNewAddress(event)">
                     <h4>Novo Endereço</h4>
                     <div class="form-group">
@@ -355,7 +434,6 @@
             </div>
 
             <div class="checkout-container">
-                <!-- Resumo do Recebimento (Entrega ou Retirada) -->
                 <div id="checkout-fulfillment-summary" class="checkout-fulfillment-box"></div>
 
                 <div class="payment-options">
@@ -477,7 +555,7 @@
             </div>
         </div>
 
-        <!-- POP-UP DE QUANTIDADE / TELA DE ADICIONAR AO CARRINHO -->
+        <!-- POP-UP DE QUANTIDADE / TELA DE ADICIONAR AO CARRINHO OU RESERVAR -->
         <div id="quantity-modal" class="modal-overlay hidden">
             <div class="modal-card">
                 <div class="modal-header">
@@ -488,6 +566,13 @@
                     </div>
                     <button id="close-qty-modal-btn" class="close-btn">×</button>
                 </div>
+
+                <!-- Aviso exibido apenas quando a tenda está fechada -->
+                <div id="qty-modal-closed-alert" class="modal-closed-alert hidden">
+                    <i class="fas fa-clock"></i>
+                    <span id="qty-modal-closed-text">Tenda fechada no momento. O produto será salvo na aba Reservas.</span>
+                </div>
+
                 <form id="quantity-form">
                     <div class="form-group">
                         <label for="qty-amount-input">Quantidade</label>
@@ -504,7 +589,7 @@
 
                     <div class="modal-actions">
                         <button type="button" id="cancel-qty-modal-btn" class="btn-secondary">Cancelar</button>
-                        <button type="submit" class="btn-primary-action">Adicionar ao Carrinho</button>
+                        <button type="submit" id="qty-modal-submit-btn" class="btn-primary-action">Adicionar ao Carrinho</button>
                     </div>
                 </form>
             </div>
@@ -539,6 +624,6 @@
         </nav>
     </div>
 
-    <script src="script.js?v=10"></script>
+    <script src="script.js?v=12"></script>
 </body>
 </html>

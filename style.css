@@ -374,6 +374,7 @@ html, body {
 }
 
 .product-image {
+    position: relative;
     width: 100%;
     height: 68px;
     background-color: #f8faf8;
@@ -393,6 +394,21 @@ html, body {
     height: 100%;
     object-fit: cover;
     display: block;
+}
+
+.card-reserve-ribbon {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    background-color: rgba(230, 81, 0, 0.92);
+    color: #ffffff;
+    font-size: 0.6rem;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
 }
 
 .product-stall {
@@ -520,6 +536,40 @@ html, body {
     width: 14px;
 }
 
+.text-status-open {
+    color: #2e7d32 !important;
+    font-weight: 600;
+}
+
+.text-status-closed {
+    color: #e65100 !important;
+    font-weight: 600;
+}
+
+.text-status-closed i {
+    color: #e65100 !important;
+}
+
+/* AVISO DE FEIRA FECHADA */
+.closed-banner-notice {
+    background-color: #fff3e0;
+    border: 1px solid #ffcc80;
+    color: #e65100;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 0.76rem;
+    line-height: 1.35;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.closed-banner-notice i {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
 /* SUB-ABAS DA FEIRA (PRODUTOS / TENDAS) */
 .fair-subtabs {
     display: flex;
@@ -554,7 +604,7 @@ html, body {
     box-shadow: 0 2px 6px rgba(46, 125, 50, 0.25);
 }
 
-/* FILTRO DE CATEGORIAS NA TELA DA FEIRA */
+/* FILTRO DE CATEGORIAS NA TELA DA FEIRA E NA TELA GLOBAL */
 .fair-categories-filter {
     display: flex;
     gap: 10px;
@@ -566,17 +616,20 @@ html, body {
     scroll-behavior: smooth;
 }
 
-.fair-cat-chip .category-icon {
+.fair-cat-chip .category-icon,
+.global-cat-chip .category-icon {
     transition: all 0.2s ease;
 }
 
-.fair-cat-chip.active .category-icon {
+.fair-cat-chip.active .category-icon,
+.global-cat-chip.active .category-icon {
     background-color: #2e7d32;
     color: #ffffff;
     box-shadow: 0 3px 8px rgba(46, 125, 50, 0.3);
 }
 
-.fair-cat-chip.active span {
+.fair-cat-chip.active span,
+.global-cat-chip.active span {
     color: #2e7d32;
     font-weight: 700;
 }
@@ -641,6 +694,23 @@ html, body {
 .stall-info p {
     font-size: 0.76rem;
     color: #666;
+}
+
+.stall-mini-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.stall-mini-status.open {
+    color: #2e7d32;
+}
+
+.stall-mini-status.closed {
+    color: #e65100;
 }
 
 .arrow-icon {
@@ -745,7 +815,28 @@ html, body {
     font-weight: 600;
     padding: 4px 12px;
     border-radius: 20px;
+    margin-bottom: 8px;
+}
+
+.status-pill {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
     margin-bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.status-pill.status-open {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.status-pill.status-closed {
+    background-color: #fff3e0;
+    color: #e65100;
 }
 
 .stall-profile-bio {
@@ -861,6 +952,12 @@ html, body {
     font-weight: 600;
 }
 
+.p-fair-tag {
+    font-size: 0.64rem;
+    color: #64748b;
+    margin-bottom: 1px;
+}
+
 .p-name-page {
     font-weight: 700;
     font-size: 0.88rem;
@@ -871,6 +968,13 @@ html, body {
     font-size: 0.82rem;
     color: #2e7d32;
     font-weight: 700;
+}
+
+.p-closed-hint {
+    font-size: 0.65rem;
+    color: #e65100;
+    font-weight: 500;
+    margin-top: 2px;
 }
 
 .btn-add-cart-circle {
@@ -887,6 +991,7 @@ html, body {
     font-size: 0.85rem;
     box-shadow: 0 2px 6px rgba(46, 125, 50, 0.25);
     transition: background-color 0.2s, transform 0.1s;
+    flex-shrink: 0;
 }
 
 .btn-add-cart-circle:hover {
@@ -895,6 +1000,47 @@ html, body {
 
 .btn-add-cart-circle:active {
     transform: scale(0.92);
+}
+
+/* BOTÃO RESERVAR QUANDO A FEIRA/TENDA ESTIVER FECHADA */
+.btn-reserve-pill {
+    background-color: #fff3e0;
+    color: #e65100;
+    border: 1.5px solid #ffb74d;
+    padding: 7px 11px;
+    border-radius: 10px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+}
+
+.btn-reserve-pill:active {
+    transform: scale(0.94);
+    background-color: #ffe0b2;
+}
+
+/* AVISO E BOTÃO NO MODAL DE RESERVA */
+.modal-closed-alert {
+    background-color: #fff3e0;
+    border: 1px solid #ffcc80;
+    color: #e65100;
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 0.74rem;
+    line-height: 1.35;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.btn-primary-action.btn-reserve-action {
+    background-color: #e65100;
 }
 
 /* TELA DE PERFIL DE USUÁRIO */
@@ -1118,7 +1264,168 @@ html, body {
     background-color: #1b5e20;
 }
 
-/* CARRINHO */
+/* CARRINHO E ABAS (CARRINHO / RESERVAS) */
+.cart-subtabs {
+    display: flex;
+    background-color: #f1f4f1;
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 16px;
+    gap: 6px;
+}
+
+.cart-tab-btn {
+    flex: 1;
+    border: none !important;
+    outline: none !important;
+    background: transparent;
+    padding: 9px 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #666;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.cart-tab-btn.active {
+    background-color: #ffffff !important;
+    color: #2e7d32 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.tab-pill {
+    background-color: #e2e8f0;
+    color: #475569;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 10px;
+}
+
+.cart-tab-btn.active .tab-pill {
+    background-color: #2e7d32;
+    color: #ffffff;
+}
+
+/* CARDS DA ABA RESERVAS */
+.reservations-info-card {
+    background-color: #fff8e1;
+    border: 1px solid #ffe082;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.reservations-info-text {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.74rem;
+    color: #8d6e63;
+    line-height: 1.35;
+}
+
+.reservations-info-text i {
+    color: #e65100;
+    margin-top: 2px;
+}
+
+.btn-simulate-toggle {
+    align-self: flex-start;
+    background-color: #ffffff;
+    color: #2e7d32;
+    border: 1px solid #a5d6a7;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.73rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-simulate-toggle.active {
+    background-color: #2e7d32;
+    color: #ffffff;
+    border-color: #2e7d32;
+}
+
+.reservation-card {
+    background: #ffffff;
+    border: 1px solid #ffe0b2;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.reservation-card.is-ready {
+    border-color: #81c784;
+    background-color: #f9fdf9;
+}
+
+.reservation-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.reservation-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-top: 1px dashed #eee;
+    padding-top: 8px;
+    flex-wrap: wrap;
+}
+
+.res-status-badge {
+    font-size: 0.71rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.res-status-badge.closed {
+    color: #e65100;
+}
+
+.res-status-badge.open {
+    color: #2e7d32;
+}
+
+.btn-finalize-reservation {
+    background-color: #2e7d32;
+    color: #ffffff;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+    box-shadow: 0 2px 6px rgba(46, 125, 50, 0.25);
+}
+
+.btn-finalize-reservation:active {
+    transform: scale(0.95);
+}
+
 .btn-clear-cart {
     background: none;
     border: none;
